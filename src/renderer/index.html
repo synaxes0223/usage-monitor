@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'">
+  <title>AI Usage Monitor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <button id="tab" title="Show AI usage" hidden>&#x2039;</button>
+  <div id="widget">
+    <header>
+      <span class="title">AI Usage</span>
+      <span id="summary" class="summary"></span>
+      <button id="btn-refresh" title="Refresh now">&#x21bb;</button>
+      <button id="btn-settings" title="Accounts and settings">&#x2699;</button>
+      <button id="btn-hide" title="Hide to screen edge">&#x2013;</button>
+    </header>
+
+    <main id="cards"></main>
+
+    <section id="settings" hidden>
+      <h2>Accounts</h2>
+      <div id="account-list"></div>
+
+      <h2>Add account</h2>
+      <form id="add-form">
+        <div class="row">
+          <select id="add-provider" aria-label="Platform">
+            <option value="claude">Claude</option>
+            <option value="chatgpt">ChatGPT</option>
+          </select>
+          <input id="add-name" type="text" maxlength="40" placeholder="Label, e.g. Work">
+        </div>
+        <div class="row">
+          <select id="add-auth" aria-label="Connection method">
+            <option value="web">Sign in with browser window</option>
+            <option value="file">Use CLI credential file</option>
+            <option value="token" id="add-auth-token">Paste long-lived token (1 year)</option>
+          </select>
+        </div>
+        <div class="row" id="add-token-row" hidden>
+          <input id="add-token" type="password" autocomplete="off" placeholder="sk-ant-oat01-...">
+        </div>
+        <div class="row" id="add-path-row" hidden>
+          <input id="add-path" type="text" placeholder=".credentials.json or auth.json">
+          <button type="button" id="add-browse">Browse</button>
+        </div>
+        <p id="add-hint" class="hint"></p>
+        <p id="add-error" class="error" hidden></p>
+        <button type="submit" class="primary">Add account</button>
+      </form>
+
+      <h2>Settings</h2>
+      <label class="row setting">
+        <span>Refresh every</span>
+        <select id="set-poll">
+          <option value="30">30 seconds</option>
+          <option value="60">1 minute</option>
+          <option value="120">2 minutes</option>
+          <option value="300">5 minutes</option>
+        </select>
+      </label>
+      <label class="row setting">
+        <span>Active if used in last</span>
+        <select id="set-active">
+          <option value="5">5 minutes</option>
+          <option value="10">10 minutes</option>
+          <option value="15">15 minutes</option>
+          <option value="30">30 minutes</option>
+        </select>
+      </label>
+      <label class="row setting">
+        <span>Compact layout</span>
+        <input id="set-compact" type="checkbox">
+      </label>
+      <label class="row setting">
+        <span>Always on top</span>
+        <input id="set-top" type="checkbox">
+      </label>
+      <label class="row setting">
+        <span>Start with Windows</span>
+        <input id="set-login" type="checkbox">
+      </label>
+      <div class="row end">
+        <button type="button" id="btn-quit">Quit app</button>
+        <button type="button" id="btn-done" class="primary">Done</button>
+      </div>
+    </section>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

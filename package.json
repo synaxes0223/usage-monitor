@@ -1,0 +1,13 @@
+{
+  "name": "ai-usage-monitor",
+  "version": "0.1.0",
+  "description": "Desktop widget showing session/weekly usage limits for Claude and ChatGPT accounts",
+  "main": "src/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^45.3.1"
+  }
+}
