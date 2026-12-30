@@ -22,6 +22,13 @@ if not exist "%ELECTRON%" (
     pause
     exit /b 1
   )
+  rem npm install no longer downloads the Electron binary, so fetch it explicitly.
+  call npx --no-install install-electron
+  if errorlevel 1 (
+    echo Electron download failed.
+    pause
+    exit /b 1
+  )
 )
 
 rem electron.exe is a GUI app, so this returns at once and the console closes.

@@ -1,3 +1,15 @@
 node_modules/
 dist/
 .impeccable/
+
+# Never commit credentials or local app data
+.env
+.env.*
+.credentials.json
+auth.json
+config.json
+config.json.broken-*
+*.pem
+*.key
+
+*.log
